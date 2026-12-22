@@ -307,7 +307,9 @@ static void urlParsePostBody(struct URL *url,
             } else if (!urlMemcmp(part, len, "--\r\n")) {
               len         -= 4;
               part        += 4;
-              urlParsePart(url, lastPart, ptr - lastPart);
+              if (lastPart) {
+                urlParsePart(url, lastPart, ptr - lastPart);
+              }
               lastPart     = NULL;
               if (len > 0) {
                 info("[http] Ignoring epilogue past end of \"multipart/"
