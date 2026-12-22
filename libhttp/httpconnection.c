@@ -1023,7 +1023,7 @@ static int httpParseCommand(struct HttpConnection *http, int offset,
     }
   }
   http->version[j]        = '\000';
-  if (memcmp(http->version, "HTTP/", 5) ||
+  if (j < 6 || memcmp(http->version, "HTTP/", 5) ||
       (http->version[5] < '1' || http->version[5] > '9')) {
     goto bad_request;
   }
