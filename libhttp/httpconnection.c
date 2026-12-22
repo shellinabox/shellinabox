@@ -347,6 +347,7 @@ static void httpSetState(struct HttpConnection *http, int state) {
     http->version            = NULL;
     destroyHashMap(&http->header);
     initHashMap(&http->header, httpDestroyHeaders, NULL);
+    http->key                = NULL;
     http->headerLength       = 0;
     http->callback           = NULL;
     http->arg                = NULL;
