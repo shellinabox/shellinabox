@@ -107,6 +107,7 @@ static int httpPromoteToSSL(struct HttpConnection *http, const char *buf,
       SSL_set_app_data(http->sslHndl, http);
     }
     free(http->partial);
+    http->partial          = NULL;
     http->partialLength    = 0;
     return rc;
   } else {
