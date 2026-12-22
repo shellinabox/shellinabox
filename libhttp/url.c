@@ -254,7 +254,10 @@ static void urlParsePart(struct URL *url, const char *buf, int len) {
           // that as an indicator to store the payload in something other
           // than "url->args".
           name         = (char *)getFromHashMap(&fields, "name");
-          if (name && *name) {
+          if (name) {
+            // strdup even an empty name: otherwise this pointer is owned by
+            // "fields" and freed by destroyHashMap() below, leaving url->args
+            // with a dangling key (CWE-416 use-after-free / CWE-415 double-free).
             check(name = strdup(name));
           }
         }
