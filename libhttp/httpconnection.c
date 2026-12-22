@@ -107,6 +107,7 @@ static int httpPromoteToSSL(struct HttpConnection *http, const char *buf,
       SSL_set_app_data(http->sslHndl, http);
     }
     free(http->partial);
+    http->partial          = NULL;
     http->partialLength    = 0;
     return rc;
   } else {
@@ -347,6 +348,7 @@ static void httpSetState(struct HttpConnection *http, int state) {
     http->version            = NULL;
     destroyHashMap(&http->header);
     initHashMap(&http->header, httpDestroyHeaders, NULL);
+    http->key                = NULL;
     http->headerLength       = 0;
     http->callback           = NULL;
     http->arg                = NULL;
@@ -1021,7 +1023,7 @@ static int httpParseCommand(struct HttpConnection *http, int offset,
     }
   }
   http->version[j]        = '\000';
-  if (memcmp(http->version, "HTTP/", 5) ||
+  if (j < 6 || memcmp(http->version, "HTTP/", 5) ||
       (http->version[5] < '1' || http->version[5] > '9')) {
     goto bad_request;
   }

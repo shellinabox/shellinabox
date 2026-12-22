@@ -1305,8 +1305,11 @@ static void parseArgs(int argc, char * const argv[]) {
 #ifndef O_LARGEFILE
 #define O_LARGEFILE 0
 #endif
+#ifndef O_NOFOLLOW
+#define O_NOFOLLOW 0
+#endif
     int fd                 = NOINTR(open(pidfile,
-                                         O_WRONLY|O_TRUNC|O_LARGEFILE|O_CREAT,
+                                         O_WRONLY|O_TRUNC|O_LARGEFILE|O_NOFOLLOW|O_CREAT,
                                          0644));
     if (fd >= 0) {
       char buf[40];

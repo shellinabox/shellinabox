@@ -182,7 +182,11 @@ char *getFromTrie(const struct Trie *trie, const char *key, char **diff) {
   char *partialKey     = NULL;
   for (;;) {
     if (trie->idx > 0) {
-      if (memcmp(trie->key, key, trie->idx)) {
+      int m          = 0;
+      while (m < trie->idx && key[m] && key[m] == trie->key[m]) {
+        m++;
+      }
+      if (m < trie->idx) {
         if (diff && partial != NULL) {
           *diff        = partialKey;
           return partial->value;

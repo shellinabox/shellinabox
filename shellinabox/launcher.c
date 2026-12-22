@@ -513,7 +513,7 @@ int launchChild(int service, struct Session *session, const char *url) {
 
   char *u;
   check(u              = strdup(url));
-  for (int i; u[i = strcspn(u, "\\\"'`${};() \r\n\t\v\f")]; ) {
+  for (int i; u[i = strcspn(u, "\\\"'`${};()|&<>*?[]#~!= \r\n\t\v\f")]; ) {
     static const char hex[] = "0123456789ABCDEF";
     check(u            = realloc(u, strlen(u) + 4));
     memmove(u + i + 3, u + i + 1, strlen(u + i));
